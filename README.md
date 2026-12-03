@@ -105,7 +105,44 @@ Reference solutions on the fixed set, and the API errors they had to handle:
 
 Pass rates under 5% slips show which tasks are long and fragile: H01 18%, H03 33%, H02 71%, H04 82%, H05 81%, H07 85%, H06 90%.
 
-GEMINI_SECTION
+## 5. A real model on the tasks
+
+`python -m hdgym run` with Gemini 3.5 Flash-Lite (thinking level low, function calling, the policy in the system prompt, at most 60 model requests per episode), 2 attempts per task, prompt v1. I did not change the prompt or the tasks after seeing results.
+
+| Task | Attempt 1 | Attempt 2 | Steps (a1 / a2) |
+|---|---|---|---|
+| H01 SSO outage | fail (0.97) | fail (0.73) | 53 / 30 |
+| H02 first response sweep | fail (0.67) | fail (0.67) | 28 / 29 |
+| H03 reassign a queue | pass | pass | 37 / 33 |
+| H04 offboarding | pass | pass | 15 / 16 |
+| H05 KB correction | pass | pass | 22 / 24 |
+| H06 billing duplicates | pass | pass | 21 / 5 |
+| H07 VIP | pass | pass | 6 / 6 |
+| **Episodes passed** | | **10 / 14** | mean score 0.93 |
+
+The 14 episodes used 137 model requests, 672,470 input tokens, 10,833 output tokens and 6,284 thinking tokens; 49 s per episode on average, mostly my 5-second gap between requests.
+
+**The messy API was not the problem.** Across the 14 episodes Gemini met 9 rate limits, 8 version conflicts, 8 lost writes (503) and 4 timeouts after commit (504). It waited the `retry_after`, re-read on 409, retried the 503s, and never posted a notice twice after a 504.
+
+**What failed, from reading every failed trajectory** (`python -m hdgym show ...` or `python -m hdgym html ... > page.html`):
+
+| Episode | What happened | Model, or task / tool / grader? |
+|---|---|---|
+| H01 a1 | Found all 12 tickets, set every field right, handled 429, 409, 503 and 504. Merged one duplicate pair (Maya Chen) but not the other (Kenji Sato's two tickets, 70 minutes apart). Its `finish` summary says the duplicates were merged. | Model: an incomplete check, and a summary that claims more than was done. |
+| H01 a2 | Searched only for "SSO login". Search needs every word, and 5 of the 12 tickets never use the word "login" (they say "log in", "sign in", "single sign-on" or "cannot use SSO"), so they were never touched and no duplicates were found. | Model: one narrow query. The tool says how search works; I kept the literal search because real helpdesk search is literal too, but it makes recall the hard part of H01. |
+| H02 a1 and a2 | The same 3 mistakes both times: it treated a ticket with only an internal staff note as answered (the policy says a public reply); it never opened the 08:40 certificate question (6 h 20 min old, no reply); and it counted a ticket created at 11:30 as late at 15:00 (3.5 hours). | Model, and systematic: same errors in both attempts, so not noise. |
+
+I checked each failed check against the task text and the starting data; none of them is a grader or task bug. **Offline re-scoring:** `python -m hdgym rescore` replays all 14 saved trajectories in a fresh environment with no model calls: 14 of 14 replays identical, 0 grades changed.
+
+## Mistakes and limits
+
+- **This set is too easy in places.** H06 and H07 were solved in both attempts and are short (5 to 24 steps). The tasks are "long" by tool calls (up to 53), not by the 100K-token horizon of real enterprise work.
+- **2 attempts per task, 1 model.** The pass rates are not stable estimates. Free-tier API budget.
+- **Scripted rollouts are not model rollouts.** The 28,000-episode farm tests the infrastructure (speed, isolation, determinism, storage); the noisy policies are my code with random slips, not learned behaviour.
+- **In-process sandboxing.** Episodes are isolated by separate in-memory databases inside a worker; the Docker limits wrap whole workers, not single episodes. A real environment with untrusted code would need a sandbox per episode.
+- **The first QC run had a blind spot of my own.** My "gives up after a 409" wrong solution passed at first, because a careful one-ticket-at-a-time policy never meets a stale version. I changed it to read every ticket first and write later, like LLM agents usually do; then it met the 409 and failed as it should.
+- **The QC cannot prove a task is good**, only that it survives these checks. The quotes check (C6) only proves the words exist in the text, not that they mean what the check does.
+
 
 ## How to run
 

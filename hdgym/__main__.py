@@ -9,6 +9,7 @@
   python -m hdgym run --env-file .env --out results/runs/NAME [--attempts 1] [--tasks H01,H02]
   python -m hdgym rescore results/runs/NAME  replay saved trajectories and grade again (no model calls)
   python -m hdgym show results/runs/NAME H01 [attempt]
+  python -m hdgym html results/runs/NAME H01 [attempt] > episode.html   (trajectory viewer)
 """
 import argparse
 import json
@@ -51,6 +52,10 @@ def main(argv=None):
     p = sub.add_parser("rescore")
     p.add_argument("dir")
     p = sub.add_parser("show")
+    p.add_argument("dir")
+    p.add_argument("task")
+    p.add_argument("attempt", nargs="?", type=int, default=1)
+    p = sub.add_parser("html")
     p.add_argument("dir")
     p.add_argument("task")
     p.add_argument("attempt", nargs="?", type=int, default=1)
@@ -114,6 +119,10 @@ def main(argv=None):
         return 0
     if a.cmd == "show":
         print(runner.show(a.dir, a.task, a.attempt))
+        return 0
+    if a.cmd == "html":
+        from .viewer import page
+        print(page(a.dir, a.task, a.attempt))
         return 0
 
 
