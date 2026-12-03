@@ -20,7 +20,7 @@ Epsilab's launch post says that widely used benchmarks "contain many broken task
 - Preference Model on Terminal Bench 4: in 41 of 65 tasks, honest correct work could still fail "because the grader checked a rule the instructions never clearly stated"; they also caught frontier models gaming graders.
 - Epoch AI on OSWorld 2.1: in 50 audited tasks, 4 impossible tasks or checkpoints, 24 false negatives and 12 false positives.
 
-So I wrote the QC first, then left one bug of each kind in my own first draft to see if the QC finds it.
+So the QC targets these bugs, and I left one bug of each kind in my own first draft to see if the QC finds it.
 
 ## 1. The environment
 
