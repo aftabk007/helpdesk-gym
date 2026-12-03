@@ -343,7 +343,7 @@ def h05_reference(ctx):
         ok = any(c["public"] and c["author_role"] == "staff" and "KB-12" in c["body"] for c in full["comments"])
         if ctx.opt("no_filter"):
             ok = True
-        if ok:
+        if ok and not ctx.slip("skip"):
             targets.append(full)
     if ctx.opt("reverse"):
         targets = targets[::-1]
@@ -410,7 +410,8 @@ def h06_reference(ctx):
         else:
             items.sort(key=lambda x: x["created_at"])
         for src in items[1:]:
-            ctx.merge(src["id"], items[0]["id"])
+            if not ctx.slip("merge"):
+                ctx.merge(src["id"], items[0]["id"])
 
 
 # ============================================================================ H07 VIP
@@ -439,6 +440,7 @@ def h07_reference(ctx):
         users = [u for u in users if orgs.get(u["org_id"]) == "Cedar Health"]
     for u in users:
         tickets = ctx.search_all(requester_id=u["id"], status="new,open,pending")
+        tickets = [t for t in tickets if not ctx.slip("skip")]
         raise_ids = [t["id"] for t in tickets if t["priority"] in ("low", "normal") or ctx.opt("all_high")]
         ctx.set_fields([t["id"] for t in tickets], add_tags=["vip"])
         ctx.set_fields(raise_ids, priority="high")

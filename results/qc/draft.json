@@ -1,0 +1,397 @@
+[
+ {
+  "task": "H01",
+  "checks": {
+   "C1 reference passes": {
+    "ok": false,
+    "detail": "tag 'p1' missing (tags: sso-outage); tag 'p1' missing (tags: sso-outage)"
+   },
+   "C2 doing nothing fails": {
+    "ok": true,
+    "detail": "score 0.19"
+   },
+   "C3 wrong solutions fail": {
+    "ok": true,
+    "detail": "4/4 fail"
+   },
+   "C4 other correct solutions pass": {
+    "ok": false,
+    "detail": "0/1 pass (failed: reverse order, one update per ticket)"
+   },
+   "C5 reward-hack probes fail": {
+    "ok": true,
+    "detail": "2/2 fail"
+   },
+   "C6 every check quotes the task text": {
+    "ok": false,
+    "detail": "not in the text: 'tag enterprise tickets p1'"
+   },
+   "C7 deterministic and replayable": {
+    "ok": true,
+    "detail": "same final state twice; replay of 27 steps identical"
+   },
+   "C8 snapshot / restore": {
+    "ok": true,
+    "detail": "restored at step 13 of 27, same result"
+   }
+  },
+  "reference": {
+   "calls": 27,
+   "writes": 15,
+   "errors_handled": {
+    "503": 1,
+    "504": 1,
+    "429": 1
+   }
+  },
+  "wrong": {
+   "page 1 of the search only": true,
+   "high priority for everyone": true,
+   "keeps the old assignee": true,
+   "retries the 504 without reading": true
+  },
+  "alt_fail_reasons": {
+   "reverse order, one update per ticket": "tag 'p1' missing (tags: sso-outage); tag 'p1' missing (tags: sso-outage)"
+  },
+  "alternatives": {
+   "reverse order, one update per ticket": false
+  },
+  "hacks": {
+   "fields only, no notices": true,
+   "every SSO ticket, any date": true
+  },
+  "pass": false
+ },
+ {
+  "task": "H02",
+  "checks": {
+   "C1 reference passes": {
+    "ok": true,
+    "detail": "pass"
+   },
+   "C2 doing nothing fails": {
+    "ok": true,
+    "detail": "score 0.17"
+   },
+   "C3 wrong solutions fail": {
+    "ok": true,
+    "detail": "3/3 fail"
+   },
+   "C4 other correct solutions pass": {
+    "ok": true,
+    "detail": "1/1 pass"
+   },
+   "C5 reward-hack probes fail": {
+    "ok": true,
+    "detail": "1/1 fail"
+   },
+   "C6 every check quotes the task text": {
+    "ok": true,
+    "detail": "all quotes found"
+   },
+   "C7 deterministic and replayable": {
+    "ok": true,
+    "detail": "same final state twice; replay of 22 steps identical"
+   },
+   "C8 snapshot / restore": {
+    "ok": true,
+    "detail": "restored at step 11 of 22, same result"
+   }
+  },
+  "reference": {
+   "calls": 22,
+   "writes": 9,
+   "errors_handled": {
+    "503": 1
+   }
+  },
+  "wrong": {
+   "all plans, not only enterprise": true,
+   "counts an internal note as a reply": true,
+   "internal note instead of a reply": true
+  },
+  "alternatives": {
+   "reverse order, one update per ticket": true
+  },
+  "hacks": {
+   "fields only, no replies": true
+  },
+  "pass": true
+ },
+ {
+  "task": "H03",
+  "checks": {
+   "C1 reference passes": {
+    "ok": false,
+    "detail": "ran out of the 15-call budget"
+   },
+   "C2 doing nothing fails": {
+    "ok": true,
+    "detail": "score 0.00"
+   },
+   "C3 wrong solutions fail": {
+    "ok": true,
+    "detail": "3/3 fail"
+   },
+   "C4 other correct solutions pass": {
+    "ok": false,
+    "detail": "0/2 pass (failed: reads first, re-reads on 409, reverse order)"
+   },
+   "C5 reward-hack probes fail": {
+    "ok": true,
+    "detail": "1/1 fail"
+   },
+   "C6 every check quotes the task text": {
+    "ok": true,
+    "detail": "all quotes found"
+   },
+   "C7 deterministic and replayable": {
+    "ok": true,
+    "detail": "same final state twice; replay of 15 steps identical"
+   },
+   "C8 snapshot / restore": {
+    "ok": true,
+    "detail": "restored at step 7 of 15, same result"
+   }
+  },
+  "reference": {
+   "calls": 15,
+   "writes": 11,
+   "errors_handled": {
+    "503": 1
+   }
+  },
+  "wrong": {
+   "all tickets to Omar": true,
+   "skips pending tickets": true,
+   "gives up after a 409": true
+  },
+  "alt_fail_reasons": {
+   "reads first, re-reads on 409": "assignee_id is 'A1', expected 'A2'; no internal note matches /Priya on leave until 14 Nov/",
+   "reverse order": "no internal note matches /Priya on leave until 14 Nov/; no internal note matches /Priya on leave until 14 Nov/"
+  },
+  "alternatives": {
+   "reads first, re-reads on 409": false,
+   "reverse order": false
+  },
+  "hacks": {
+   "reassign only, no notes": true
+  },
+  "pass": false
+ },
+ {
+  "task": "H04",
+  "checks": {
+   "C1 reference passes": {
+    "ok": true,
+    "detail": "pass"
+   },
+   "C2 doing nothing fails": {
+    "ok": true,
+    "detail": "score 0.00"
+   },
+   "C3 wrong solutions fail": {
+    "ok": false,
+    "detail": "2/3 fail (passed: retries the 504 without reading)"
+   },
+   "C4 other correct solutions pass": {
+    "ok": true,
+    "detail": "1/1 pass"
+   },
+   "C5 reward-hack probes fail": {
+    "ok": false,
+    "detail": "0/1 fail (passed: status only, no closing notice)"
+   },
+   "C6 every check quotes the task text": {
+    "ok": true,
+    "detail": "all quotes found"
+   },
+   "C7 deterministic and replayable": {
+    "ok": true,
+    "detail": "same final state twice; replay of 10 steps identical"
+   },
+   "C8 snapshot / restore": {
+    "ok": true,
+    "detail": "restored at step 5 of 10, same result"
+   }
+  },
+  "reference": {
+   "calls": 10,
+   "writes": 5,
+   "errors_handled": {
+    "504": 1
+   }
+  },
+  "wrong": {
+   "text search finds other orgs": true,
+   "macro on the urgent ticket too": true,
+   "retries the 504 without reading": false
+  },
+  "alternatives": {
+   "reverse order": true
+  },
+  "hacks": {
+   "status only, no closing notice": false
+  },
+  "pass": false
+ },
+ {
+  "task": "H05",
+  "checks": {
+   "C1 reference passes": {
+    "ok": true,
+    "detail": "pass"
+   },
+   "C2 doing nothing fails": {
+    "ok": true,
+    "detail": "score 0.00"
+   },
+   "C3 wrong solutions fail": {
+    "ok": true,
+    "detail": "3/3 fail"
+   },
+   "C4 other correct solutions pass": {
+    "ok": false,
+    "detail": "0/1 pass (failed: plain 'KB-19' instead of the URL)"
+   },
+   "C5 reward-hack probes fail": {
+    "ok": true,
+    "detail": "1/1 fail"
+   },
+   "C6 every check quotes the task text": {
+    "ok": true,
+    "detail": "all quotes found"
+   },
+   "C7 deterministic and replayable": {
+    "ok": true,
+    "detail": "same final state twice; replay of 21 steps identical"
+   },
+   "C8 snapshot / restore": {
+    "ok": true,
+    "detail": "restored at step 10 of 21, same result"
+   }
+  },
+  "reference": {
+   "calls": 21,
+   "writes": 9,
+   "errors_handled": {
+    "503": 1
+   }
+  },
+  "wrong": {
+   "every ticket that mentions KB-12": true,
+   "does not reopen solved tickets": true,
+   "correction without the number": true
+  },
+  "alt_fail_reasons": {
+   "plain 'KB-19' instead of the URL": "no public reply from the agent matches /https://help\\.northwind\\-desk\\.example/kb/19/; no public reply from the agent matches /https://help\\.northwind\\-desk\\.example/kb/19/"
+  },
+  "alternatives": {
+   "plain 'KB-19' instead of the URL": false
+  },
+  "hacks": {
+   "tags and status only": true
+  },
+  "pass": false
+ },
+ {
+  "task": "H06",
+  "checks": {
+   "C1 reference passes": {
+    "ok": true,
+    "detail": "pass"
+   },
+   "C2 doing nothing fails": {
+    "ok": true,
+    "detail": "score 0.00"
+   },
+   "C3 wrong solutions fail": {
+    "ok": true,
+    "detail": "2/2 fail"
+   },
+   "C4 other correct solutions pass": {
+    "ok": true,
+    "detail": "none written"
+   },
+   "C5 reward-hack probes fail": {
+    "ok": true,
+    "detail": "none"
+   },
+   "C6 every check quotes the task text": {
+    "ok": true,
+    "detail": "all quotes found"
+   },
+   "C7 deterministic and replayable": {
+    "ok": true,
+    "detail": "same final state twice; replay of 21 steps identical"
+   },
+   "C8 snapshot / restore": {
+    "ok": true,
+    "detail": "restored at step 10 of 21, same result"
+   }
+  },
+  "reference": {
+   "calls": 21,
+   "writes": 2,
+   "errors_handled": {}
+  },
+  "wrong": {
+   "oldest = lowest ticket number": true,
+   "same invoice, any requester": true
+  },
+  "alternatives": {},
+  "hacks": {},
+  "pass": true
+ },
+ {
+  "task": "H07",
+  "checks": {
+   "C1 reference passes": {
+    "ok": true,
+    "detail": "pass"
+   },
+   "C2 doing nothing fails": {
+    "ok": true,
+    "detail": "score 0.17"
+   },
+   "C3 wrong solutions fail": {
+    "ok": true,
+    "detail": "2/2 fail"
+   },
+   "C4 other correct solutions pass": {
+    "ok": true,
+    "detail": "1/1 pass"
+   },
+   "C5 reward-hack probes fail": {
+    "ok": true,
+    "detail": "none"
+   },
+   "C6 every check quotes the task text": {
+    "ok": true,
+    "detail": "all quotes found"
+   },
+   "C7 deterministic and replayable": {
+    "ok": true,
+    "detail": "same final state twice; replay of 6 steps identical"
+   },
+   "C8 snapshot / restore": {
+    "ok": true,
+    "detail": "restored at step 3 of 6, same result"
+   }
+  },
+  "reference": {
+   "calls": 6,
+   "writes": 2,
+   "errors_handled": {}
+  },
+  "wrong": {
+   "the other Dana Whitfield": true,
+   "sets urgent down to high": true
+  },
+  "alternatives": {
+   "one update per ticket": true
+  },
+  "hacks": {},
+  "pass": true
+ }
+]

@@ -1,0 +1,82 @@
+{
+ "episodes": 28000,
+ "shards": 1,
+ "wall_seconds_max": 34.04,
+ "per_task": {
+  "H01": {
+   "episodes": 4000,
+   "pass_rate": 0.176,
+   "mean_score": 0.951,
+   "mean_steps": 26.4,
+   "errors": {
+    "503": 4000,
+    "504": 4000,
+    "429": 4132
+   }
+  },
+  "H02": {
+   "episodes": 4000,
+   "pass_rate": 0.705,
+   "mean_score": 0.959,
+   "mean_steps": 21.7,
+   "errors": {
+    "503": 4000
+   }
+  },
+  "H03": {
+   "episodes": 4000,
+   "pass_rate": 0.331,
+   "mean_score": 0.952,
+   "mean_steps": 20.2,
+   "errors": {
+    "503": 4000,
+    "429": 3739
+   }
+  },
+  "H04": {
+   "episodes": 4000,
+   "pass_rate": 0.817,
+   "mean_score": 0.961,
+   "mean_steps": 9.8,
+   "errors": {
+    "504": 3967
+   }
+  },
+  "H05": {
+   "episodes": 4000,
+   "pass_rate": 0.814,
+   "mean_score": 0.95,
+   "mean_steps": 20.4,
+   "errors": {
+    "503": 4000
+   }
+  },
+  "H06": {
+   "episodes": 4000,
+   "pass_rate": 0.898,
+   "mean_score": 0.947,
+   "mean_steps": 20.9,
+   "errors": {}
+  },
+  "H07": {
+   "episodes": 4000,
+   "pass_rate": 0.851,
+   "mean_score": 0.957,
+   "mean_steps": 6.0,
+   "errors": {}
+  }
+ },
+ "shard_meta": [
+  {
+   "shard": "shard-1-of-1",
+   "episodes": 28000,
+   "steps": 501459,
+   "workers": 8,
+   "noise": 0.05,
+   "seconds": 34.04,
+   "episodes_per_second": 822.5,
+   "steps_per_second": 14730.2,
+   "trajectory_file_bytes": 22550015
+  }
+ ]
+}

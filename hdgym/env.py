@@ -16,7 +16,19 @@ class Env:
         self.budget_exhausted = False
 
     # ---------------------------------------------------------------- lifecycle
+    def close(self):
+        if self.desk is not None:
+            self.desk.conn.close()
+            self.desk = None
+
+    def __del__(self):
+        try:
+            self.close()
+        except Exception:
+            pass
+
     def reset(self):
+        self.close()
         conn = deskmod.build_db(self.task.now)
         self.desk = deskmod.Desk(conn, self.task.now, faults=self.task.faults, events=self.task.events)
         self.trajectory = []
@@ -52,6 +64,7 @@ class Env:
     def restore(self, snap):
         conn = sqlite3.connect(":memory:")
         snap["conn"].backup(conn)
+        self.close()
         d = deskmod.Desk(conn, deskmod.fmt_time(snap["clock"]), faults=self.task.faults, events=self.task.events)
         d.calls = snap["calls"]
         d.writes = snap["writes"]

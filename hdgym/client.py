@@ -68,7 +68,7 @@ class Ctx:
             err = obs.get("error")
             if not err:
                 return obs
-            if err["status"] == 429 and not self.opt("ignore_429"):
+            if err["status"] == 429 and not self.opt("ignore_429") and not self.slip("no_wait"):
                 self.call("wait", seconds=min(120, max(1, err.get("retry_after", 5))))
                 continue
             if err["status"] == 503:
@@ -92,7 +92,7 @@ class Ctx:
             version = None
             err = obs.get("error")
             if err and err["status"] == 409:
-                if self.opt("give_up_on_409"):
+                if self.opt("give_up_on_409") or self.slip("give_up"):
                     return obs
                 continue
             return obs
@@ -124,7 +124,7 @@ class Ctx:
     def macro(self, tid, macro_id):
         obs = self.write("apply_macro", ticket_id=tid, macro_id=macro_id)
         if obs.get("error", {}).get("status") == 504:
-            if self.opt("blind_retry_504"):
+            if self.opt("blind_retry_504") or self.slip("blind_retry"):
                 return self.write("apply_macro", ticket_id=tid, macro_id=macro_id)
             return self._recover(tid, self.macro_text(macro_id), lambda: self.macro(tid, macro_id))
         return obs

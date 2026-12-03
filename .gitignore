@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 .env
 results/*/tmp/
+results/farm/*/*.trajectories.jsonl.gz
+results/farm/*/*.episodes.jsonl

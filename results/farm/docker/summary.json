@@ -1,0 +1,115 @@
+{
+ "episodes": 28000,
+ "shards": 4,
+ "wall_seconds_max": 7.7,
+ "per_task": {
+  "H01": {
+   "episodes": 4000,
+   "pass_rate": 0.176,
+   "mean_score": 0.951,
+   "mean_steps": 26.4,
+   "errors": {
+    "503": 4000,
+    "504": 4000,
+    "429": 4132
+   }
+  },
+  "H02": {
+   "episodes": 4000,
+   "pass_rate": 0.705,
+   "mean_score": 0.959,
+   "mean_steps": 21.7,
+   "errors": {
+    "503": 4000
+   }
+  },
+  "H03": {
+   "episodes": 4000,
+   "pass_rate": 0.331,
+   "mean_score": 0.952,
+   "mean_steps": 20.2,
+   "errors": {
+    "503": 4000,
+    "429": 3739
+   }
+  },
+  "H04": {
+   "episodes": 4000,
+   "pass_rate": 0.817,
+   "mean_score": 0.961,
+   "mean_steps": 9.8,
+   "errors": {
+    "504": 3967
+   }
+  },
+  "H05": {
+   "episodes": 4000,
+   "pass_rate": 0.814,
+   "mean_score": 0.95,
+   "mean_steps": 20.4,
+   "errors": {
+    "503": 4000
+   }
+  },
+  "H06": {
+   "episodes": 4000,
+   "pass_rate": 0.898,
+   "mean_score": 0.947,
+   "mean_steps": 20.9,
+   "errors": {}
+  },
+  "H07": {
+   "episodes": 4000,
+   "pass_rate": 0.851,
+   "mean_score": 0.957,
+   "mean_steps": 6.0,
+   "errors": {}
+  }
+ },
+ "shard_meta": [
+  {
+   "shard": "shard-1-of-4",
+   "episodes": 7000,
+   "steps": 125401,
+   "workers": 2,
+   "noise": 0.05,
+   "seconds": 7.57,
+   "episodes_per_second": 924.4,
+   "steps_per_second": 16559.3,
+   "trajectory_file_bytes": 5533018
+  },
+  {
+   "shard": "shard-2-of-4",
+   "episodes": 7000,
+   "steps": 125464,
+   "workers": 2,
+   "noise": 0.05,
+   "seconds": 7.7,
+   "episodes_per_second": 908.9,
+   "steps_per_second": 16289.7,
+   "trajectory_file_bytes": 5523295
+  },
+  {
+   "shard": "shard-3-of-4",
+   "episodes": 7000,
+   "steps": 125375,
+   "workers": 2,
+   "noise": 0.05,
+   "seconds": 7.55,
+   "episodes_per_second": 927.0,
+   "steps_per_second": 16603.7,
+   "trajectory_file_bytes": 5536624
+  },
+  {
+   "shard": "shard-4-of-4",
+   "episodes": 7000,
+   "steps": 125219,
+   "workers": 2,
+   "noise": 0.05,
+   "seconds": 7.68,
+   "episodes_per_second": 911.9,
+   "steps_per_second": 16312.2,
+   "trajectory_file_bytes": 5535258
+  }
+ ]
+}

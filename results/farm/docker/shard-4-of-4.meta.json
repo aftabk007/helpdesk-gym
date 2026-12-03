@@ -1,0 +1,11 @@
+{
+ "shard": "shard-4-of-4",
+ "episodes": 7000,
+ "steps": 125219,
+ "workers": 2,
+ "noise": 0.05,
+ "seconds": 7.68,
+ "episodes_per_second": 911.9,
+ "steps_per_second": 16312.2,
+ "trajectory_file_bytes": 5535258
+}
